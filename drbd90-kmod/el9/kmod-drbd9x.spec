@@ -8,8 +8,8 @@
 %{!?dist: %define dist .el9}
 
 Name:		kmod-%{kmod_name}
-Version:	9.3.4
-Release:	2%{?dist}
+Version:	9.3.5
+Release:	1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -200,6 +200,9 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Nov 24 2026 Akemi Yagi <toracat@elrepo.org> -9.3.5-1.el9_9
+- Version updated to 9.3.5
+
 * Wed Nov 11 2026 Akemi Yagi <toracat@elrepo.org> -9.3.4-2.el9_9
 - Rebuilt against the RHEL 9.9 GA kernel 5.14.0-741.20.1.el9_9
 
