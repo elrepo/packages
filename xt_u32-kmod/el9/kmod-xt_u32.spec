@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	11%{?dist}
+Release:	12%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -191,6 +191,11 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Sun Nov 29 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-12
+- Source code updated from RHEL 9.9 errata kernel-5.14.0-741.23.1.el9_9
+- netfilter: xt_u32: reject invalid shift counts (Florian Westphal) [RHEL-252129] {CVE-2026-72350}
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Thu Nov 12 2026 Akemi Yagi <toracat@elrepo.org> - 0.0-11
 - Source code unchanged
 - Rebuilt against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
