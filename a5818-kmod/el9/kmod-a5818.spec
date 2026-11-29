@@ -2,13 +2,13 @@
 %define kmod_name	a5818
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-687.5.3.el9_8}
+%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.20.1.el9_9}
 
 %{!?dist: %define dist .el9}
 
 Name:		kmod-%{kmod_name}
 Version:	1.0.6
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -190,6 +190,10 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Thu Nov 12 2026 Akemi Yagi <toracat@elrepo.org> - 1.0.6-2
+- Source code unchanged
+- Rebuilt against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Sat May 23 2026 Tuan Hoang <tqhoang@elrepo.org> - 1.0.6-1
 - Update to version 1.0.6
 
