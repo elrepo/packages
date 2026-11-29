@@ -2,13 +2,13 @@
 %define kmod_name	wl
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.20.1.el9_9}
+%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.28.1.el9_9}
 
 %{!?dist: %define dist .el9}
 
 Name:		kmod-%{kmod_name}
 Version:	6.30.223.271
-Release:	2%{?dist}
+Release:	2.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	Redistributable, no modification permitted
@@ -341,6 +341,9 @@ exit 0
 %{_presetdir}/*.preset
 
 %changelog
+* Sun Nov 29 2026 Tuan Hoang <tqhoang@elrepo.org> - 6.30.223.271-2.1
+- Rebuilt against RHEL 9.9 errata kernel-5.14.0-741.28.1.el9_9
+
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 6.30.223.271-2
 - Add buildfix patch for RHEL 9.9
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
