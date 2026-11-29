@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -228,6 +228,13 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Sun Nov 29 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
+- Source code updated from RHEL 9.9 errata kernel-5.14.0-741.28.1.el9_9
+- wifi: rtw89: add bounds check on firmware mac_id in link lookup (Filip Balluch) [RHEL-284238] {CVE-2026-74409}
+- wifi: rtw89: Correct data type for scan index to avoid infinite loop (Filip Balluch) [RHEL-284238] {CVE-2026-74411}
+- wifi: rtw89: fix wrong pci_get_drvdata type in AER handlers (Filip Balluch) [RHEL-284238] {CVE-2026-74413}
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-2
 - Source code from RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
