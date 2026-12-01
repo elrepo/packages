@@ -74,6 +74,7 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
+cat /dev/null > kmod-%{kmod_name}.conf
 for modules in rtw88_usb rtw88_8723d rtw88_8723du rtw88_8821c rtw88_8821cu rtw88_8822bu rtw88_8822cu ; do
 	echo "override $modules * weak-updates/%{kmod_name}" >> kmod-%{kmod_name}.conf
 done

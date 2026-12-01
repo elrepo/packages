@@ -77,7 +77,6 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
-cat /dev/null > kmod-%{kmod_name}.conf
 
 # List of rtw88 modules
 # Keep in sync with make command args below
