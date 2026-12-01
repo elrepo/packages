@@ -1,7 +1,7 @@
 From 8368970b62404ce2ce70d04c1cfff62700d7d8d5 Mon Sep 17 00:00:00 2001
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 Date: Wed, 20 May 2026 17:44:35 +0300
-Subject: [PATCH 1/2] wifi: rtw89: usb: Support switching to USB 3 mode
+Subject: [PATCH] wifi: rtw89: usb: Support switching to USB 3 mode
 
 The Realtek wifi 6/7 devices which support USB 3 are weird: when first
 plugged in, they pretend to be USB 2. The driver needs to send some

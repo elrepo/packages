@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -21,11 +21,12 @@ Source5:	GPL-v2.0.txt
 # Source code patches
 #
 # rtw89 upstream patches
-# - Patches from linux-6.18.y (2026-06-01)
+# - Patches from linux-7.2.y (2026-09-07)
 #
-Patch0: 	0001-wifi-rtw89-usb-Support-switching-to-USB-3-mode.patch
-Patch1: 	0002-wifi-rtw89-8851bu-add-Mercusys-MA60XNB-2c4e-0128.patch
-Patch2: 	0003-wifi-rtw89-8832cu-Add-ID-2c7c-8206-for-RTL8832CU.patch
+Patch0: 	0001-wifi-rtw89-8832cu-Add-ID-2c7c-8206-for-RTL8832CU.patch
+Patch1: 	0002-wifi-rtw89-usb-Support-switching-to-USB-3-mode.patch
+Patch2: 	0003-wifi-rtw89-8851bu-add-Mercusys-MA60XNB-2c4e-0128.patch
+Patch3: 	0004-wifi-rtw89-pci-add-.shutdown-callback-to-stop-rfkill.patch
 
 # Fix for the SB-signing issue caused by a bug in /usr/lib/rpm/brp-strip
 # https://bugzilla.redhat.com/show_bug.cgi?id=1967291
@@ -83,7 +84,6 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
-cat /dev/null > kmod-%{kmod_name}.conf
 
 # List of rtw89 modules
 # Keep in sync with make command args below
@@ -99,6 +99,7 @@ done
 %patch0 -p6
 %patch1 -p6
 %patch2 -p6
+%patch3 -p6
 
 %build
 %{__make} -C %{kernel_source} %{?_smp_mflags} V=1 modules M=$PWD \
@@ -228,6 +229,10 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-4
+- Add upstream patch for pci shutdown
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Sun Nov 29 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.28.1.el9_9
 - wifi: rtw89: add bounds check on firmware mac_id in link lookup (Filip Balluch) [RHEL-284238] {CVE-2026-74409}
