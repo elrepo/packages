@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	3%{?dist}
+Release:	3.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -75,7 +75,6 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
-cat /dev/null > kmod-%{kmod_name}.conf
 
 # List of rtw88 modules
 # Keep in sync with make command args below
@@ -221,11 +220,14 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
-* Fri Nov 20 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
+* Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3.1
+- Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
+
+* Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
 - Source code updated from RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
 - wifi: rtw88: fix OOB read from firmware RX descriptor exceeding DMA buffer (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74410}
 - wifi: rtw88: fix wrong pci_get_drvdata type in AER handlers (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74412}
-- Built against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
+- Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
 
 * Tue Nov 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-2
 - Source code updated from RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
