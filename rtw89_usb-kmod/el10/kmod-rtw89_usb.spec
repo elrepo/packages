@@ -26,7 +26,6 @@ Source5:	GPL-v2.0.txt
 Patch0: 	0001-wifi-rtw89-8832cu-Add-ID-2c7c-8206-for-RTL8832CU.patch
 Patch1: 	0002-wifi-rtw89-usb-Support-switching-to-USB-3-mode.patch
 Patch2: 	0003-wifi-rtw89-8851bu-add-Mercusys-MA60XNB-2c4e-0128.patch
-Patch3: 	0004-wifi-rtw89-pci-add-.shutdown-callback-to-stop-rfkill.patch
 
 # Fix for the SB-signing issue caused by a bug in /usr/lib/rpm/brp-strip
 # https://bugzilla.redhat.com/show_bug.cgi?id=1967291
@@ -97,7 +96,6 @@ done
 %patch -P0 -p6
 %patch -P1 -p6
 %patch -P2 -p6
-%patch -P3 -p6
 
 %build
 %{__make} -C %{kernel_source} %{?_smp_mflags} V=1 modules M=$PWD \
