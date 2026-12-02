@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	10.02.10.100
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -192,6 +192,13 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-7
+- Source code updated from RHEL 9.9 errata kernel-5.14.0-741.29.1.el9_9
+- scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304586] {CVE-2026-89843}
+- scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293944]
+- scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293944] {CVE-2026-89861}
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Fri Nov 20 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-6
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.24.1.el9_9
 - scsi: qla2xxx: Unlink NVMe unsol ctx before freeing on LS reject error (CKI Backport Bot) [RHEL-298329] {CVE-2026-97528}
