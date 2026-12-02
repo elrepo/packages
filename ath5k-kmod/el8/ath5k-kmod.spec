@@ -2,13 +2,13 @@
 %define kmod_name		ath5k
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.el8_10}
+%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.191.1.el8_10}
 
 %{!?dist: %define dist .el8}
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	14%{?dist}
+Release:	14.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -189,6 +189,9 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-14.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
+
 * Tue Nov 24 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-14
 - Add upstream patches
 - Built against RHEL 8.10 GA kernel 4.18.0-553.el8_10

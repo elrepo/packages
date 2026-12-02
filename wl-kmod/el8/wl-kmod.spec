@@ -2,13 +2,13 @@
 %define kmod_name	wl
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.el8_10}
+%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.191.1.el8_10}
 
 %{!?dist: %define dist .el8}
 
 Name:		kmod-%{kmod_name}
 Version:	6.30.223.271
-Release:	1%{?dist}
+Release:	1.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	Redistributable, no modification permitted
@@ -333,8 +333,11 @@ exit 0
 %{_presetdir}/*.preset
 
 %changelog
+* Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 6.30.223.271-1.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
+
 * Mon Sep 07 2026 Tuan Hoang <tqhoang@elrepo.org> - 6.30.223.271-1
-- Initial build for RHEL 9.8
-- Built against RHEL 9.8 GA kernel 5.14.0-687.5.3.el9_8
+- Initial build for RHEL 8.10
+- Built against RHEL 8.10 GA kernel 4.18.0-553.el8_10
 - Original patches from Ubuntu Linux
   [https://git.launchpad.net/ubuntu/+source/broadcom-sta]

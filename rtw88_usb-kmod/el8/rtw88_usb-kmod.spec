@@ -2,13 +2,13 @@
 %define kmod_name		rtw88_usb
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.el8_10}
+%{!?kmod_kernel_version: %define kmod_kernel_version 4.18.0-553.191.1.el8_10}
 
 %{!?dist: %define dist .el8}
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	3%{?dist}
+Release:	3.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -74,6 +74,7 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
+
 cat /dev/null > kmod-%{kmod_name}.conf
 for modules in rtw88_usb rtw88_8723d rtw88_8723du rtw88_8821c rtw88_8821cu rtw88_8822bu rtw88_8822cu ; do
 	echo "override $modules * weak-updates/%{kmod_name}" >> kmod-%{kmod_name}.conf
@@ -212,6 +213,9 @@ exit 0
 %doc /usr/share/doc/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
+
 * Thu Aug 21 2025 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
 - Update source from RHEL 8.10 errata kernel-4.18.0-553.69.1.el8_10
 - Fixes CVE-2025-38159
