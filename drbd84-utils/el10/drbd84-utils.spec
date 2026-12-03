@@ -1,7 +1,7 @@
 %define real_name drbd-utils
 
 Name:    drbd84-utils
-Version: 9.35.0
+Version: 9.36.1
 Release: 1%{?dist}
 Group:   System Environment/Kernel
 License: GPLv2+
@@ -204,6 +204,9 @@ fi
 %config %{_initrddir}/drbd
 
 %changelog
+* Sat Nov 28 2026 Akemi Yagi <toracat@elrepo.org> - 9.36.1-1
+- Updated to 9.36.1
+
 * Sat Oct 03 2026 Akemi Yagi <toracat@elrepo.org> - 9.35.0-1
 - Updated to 9.35.0
 
