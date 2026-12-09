@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	10.02.10.100
-Release:	7%{?dist}
+Release:	8%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -192,16 +192,21 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Dec 08 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-8
+- Source code updated from RHEL 9.9 errata kernel-5.14.0-741.31.1.el9_9
+  - scsi: qla2xxx: Derive physical port from real INTx pin on Hyper-V DDA guests (Laurence Oberman) [RHEL-307269]
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-7
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.29.1.el9_9
-- scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304586] {CVE-2026-89843}
-- scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293944]
-- scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293944] {CVE-2026-89861}
+  - scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304586] {CVE-2026-89843}
+  - scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293944]
+  - scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293944] {CVE-2026-89861}
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 
 * Fri Nov 20 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-6
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.24.1.el9_9
-- scsi: qla2xxx: Unlink NVMe unsol ctx before freeing on LS reject error (CKI Backport Bot) [RHEL-298329] {CVE-2026-97528}
+  - scsi: qla2xxx: Unlink NVMe unsol ctx before freeing on LS reject error (CKI Backport Bot) [RHEL-298329] {CVE-2026-97528}
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-5
@@ -210,33 +215,33 @@ exit 0
 
 * Thu Sep 24 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-4
 - Source code updated from RHEL 9.8 errata kernel-5.14.0-687.51.1.el9_8
-- scsi: qla2xxx: Bound rsp_info_len to avoid OOB sense-data read (CKI Backport Bot) [RHEL-262595] {CVE-2026-89846}
+  - scsi: qla2xxx: Bound rsp_info_len to avoid OOB sense-data read (CKI Backport Bot) [RHEL-262595] {CVE-2026-89846}
 - Built against RHEL 9.8 GA kernel-5.14.0-687.5.3.el9_8
 
 * Wed Sep 16 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-3
 - Source code updated from RHEL 9.8 errata kernel-5.14.0-687.48.1.el9_8
-- scsi: qla2xxx: Clear cmds after chip reset (CKI Backport Bot) [RHEL-235907] {CVE-2025-68745}
-- scsi: qla2xxx: Add support to report MPI FW state (Ewan D. Milne) [RHEL-181886]
+  - scsi: qla2xxx: Clear cmds after chip reset (CKI Backport Bot) [RHEL-235907] {CVE-2025-68745}
+  - scsi: qla2xxx: Add support to report MPI FW state (Ewan D. Milne) [RHEL-181886]
 - Built against RHEL 9.8 GA kernel-5.14.0-687.5.3.el9_8
 
 * Tue Jun 23 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-2
 - Source code updated from RHEL 9.8 errata kernel-5.14.0-687.17.1.el9_8
-- scsi: qla2xxx: Completely fix fcport double free (Ewan D. Milne) [RHEL-179754] {CVE-2026-43414}
+  - scsi: qla2xxx: Completely fix fcport double free (Ewan D. Milne) [RHEL-179754] {CVE-2026-43414}
 - Built against RHEL 9.8 GA kernel-5.14.0-687.5.3.el9_8
 
 * Wed May 20 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.10.100-1
 - Source code updated from RHEL 9.8 errata kernel-5.14.0-687.10.1.el9_8
-- scsi: qla2xxx: Fix improper freeing of purex item (CKI Backport Bot) [RHEL-159223] {CVE-2025-68741}
+  - scsi: qla2xxx: Fix improper freeing of purex item (CKI Backport Bot) [RHEL-159223] {CVE-2025-68741}
 - Built against RHEL 9.8 GA kernel-5.14.0-687.5.3.el9_8
 
 * Tue Apr 21 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.09.400-4
 - Source code updated from RHEL 9.7 kernel-5.14.0-611.49.1.el9_7
-- scsi: qla2xxx: Fix improper freeing of purex item (CKI Backport Bot) [RHEL-159222] {CVE-2025-68741}
-- scsi: qla2xxx: Allow recovery for tape devices (Ewan D. Milne) [RHEL-153437]
+  - scsi: qla2xxx: Fix improper freeing of purex item (CKI Backport Bot) [RHEL-159222] {CVE-2025-68741}
+  - scsi: qla2xxx: Allow recovery for tape devices (Ewan D. Milne) [RHEL-153437]
 
 * Thu Mar 19 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.09.400-3
 - Source code updated from RHEL 9.7 kernel-5.14.0-611.36.1.el9_7
-- scsi: qla2xxx: Fix bsg_done() causing double free (Ewan D. Milne) [RHEL-146049]
+  - scsi: qla2xxx: Fix bsg_done() causing double free (Ewan D. Milne) [RHEL-146049]
 
 * Fri Jan 02 2026 Tuan Hoang <tqhoang@elrepo.org> - 10.02.09.400-2
 - Fix problems in posttrans section
