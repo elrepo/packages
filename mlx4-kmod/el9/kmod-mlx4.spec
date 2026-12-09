@@ -2,13 +2,13 @@
 %define kmod_name	mlx4
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.20.1.el9_9}
+%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.32.1.el9_9}
 
 %{!?dist: %define dist .el9}
 
 Name:		kmod-%{kmod_name}
 Version:	4.0
-Release:	15%{?dist}
+Release:	15.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -206,6 +206,9 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Tue Dec 08 2026 Tuan Hoang <tqhoang@elrepo.org> - 4.0-15.1
+- Rebuilt against RHEL 9.9 GA kernel-5.14.0-741.32.1.el9_9
+
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 4.0-15
 - Source code unchanged in RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
