@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	6.1%{?dist}
+Release:	7.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -72,14 +72,25 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 %prep
 %setup -q -n %{kmod_name}-%{version}
+
+# List of mt76 modules
+# Keep in sync with make command args below
+%define mt76_modules "mt7603e mt7615-common mt7615e mt7663-usb-sdio-common mt7663u mt792x-usb mt7921u mt7925u"
+
 cat /dev/null > kmod-%{kmod_name}.conf
-for modules in mt792x-usb mt7921u mt7925u ; do
+for modules in `echo -n %{mt76_modules}`
+do
 	echo "override $modules * weak-updates/%{kmod_name}" >> kmod-%{kmod_name}.conf
 done
 
 
 %build
 %{__make} -C %{kernel_source} %{?_smp_mflags} V=1 modules M=$PWD \
+	CONFIG_MT7603E=m \
+	CONFIG_MT7615_COMMON=m \
+	CONFIG_MT7615E=m \
+	CONFIG_MT7663_USB_SDIO_COMMON=m \
+	CONFIG_MT7663U=m \
 	CONFIG_MT792x_USB=m \
 	CONFIG_MT7921U=m \
 	CONFIG_MT792x_USB=m \
@@ -96,7 +107,12 @@ sort -u greylist | uniq > greylist.txt
 
 %install
 %{__install} -d %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} mt792x-usb.ko mt7921/mt7921u.ko mt7925/mt7925u.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
+for modules in `echo -n %{mt76_modules}`
+do
+	find . -name ${modules}.ko -exec \
+	%{__install} -t %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/ \
+	{} +
+done
 %{__install} -d %{buildroot}%{_sysconfdir}/depmod.d/
 %{__install} -m 0644 kmod-%{kmod_name}.conf %{buildroot}%{_sysconfdir}/depmod.d/
 %{__install} -d %{buildroot}%{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
@@ -194,13 +210,30 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Sun Dec 06 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-7.1
+- Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
+
+* Sun Dec 06 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-7
+- Source code updated from RHEL 10.3 errata kernel-6.12.0-264.24.1.el10_3
+  - wifi: mt76: fix out-of-bounds access in mmio copy helpers (Jose Ignacio Tornos Martinez) [RHEL-293113 RHEL-305275] {CVE-2026-90369}
+  - wifi: mt76: fix RXDMAD_C buffer recycling race (Jose Ignacio Tornos Martinez) [RHEL-293094 RHEL-305275] {CVE-2026-90371}
+  - wifi: mt76: mt7921: Add PCIe AER handler support to prevent system crash (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90379}
+  - wifi: mt76: mt792x: fix use-after-free in mt76_rx_poll_complete (Jose Ignacio Tornos Martinez) [RHEL-293065 RHEL-305275] {CVE-2026-90380}
+  - wifi: mt76: mt7925: cancel mlo_pm_work on stop (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-80936}
+  - wifi: mt76: mt7925: cancel pending mlo_pm_work (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-89523}
+  - wifi: mt76: fix handling channel context with different bands in mt76_switch_vif_chanctx() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90381}
+  - wifi: mt76: use kfree_rcu for offchannel link in mt76_put_vif_phy_link (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74325}
+  - wifi: mt76: add wcid publish check in mt76_sta_add (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-63832}
+- Enable additional devices MT7603E, MT7615E, MT7663U
+- Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
+
 * Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-6.1
 - Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
 
 * Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-6
 - Source code updated from RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
-- wifi: mt76: use kfree_rcu for offchannel link in mt76_put_vif_phy_link (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74325}
-- wifi: mt76: add wcid publish check in mt76_sta_add (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-63832}
+  - wifi: mt76: use kfree_rcu for offchannel link in mt76_put_vif_phy_link (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74325}
+  - wifi: mt76: add wcid publish check in mt76_sta_add (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-63832}
 - Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
 
 * Tue Nov 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-5
