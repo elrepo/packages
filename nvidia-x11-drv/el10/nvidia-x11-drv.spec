@@ -1,6 +1,6 @@
 # Define the Min Xwayland version (ABI) that this driver release supports
 # See README.txt, Chapter 2. Minimum Software Requirements or
-# https://download.nvidia.com/XFree86/Linux-x86_64/595.112.07/README/minimumrequirements.html
+# https://download.nvidia.com/XFree86/Linux-x86_64/595.112.13/README/minimumrequirements.html
 
 %define		min_xwayland_ver	21.1
 %define		debug_package	%{nil}
@@ -44,8 +44,8 @@
 
 
 Name:		nvidia-x11-drv
-Version:	595.112.07
-Release:	2%{?dist}
+Version:	595.112.13
+Release:	1%{?dist}
 Group:		User Interface/X Hardware Support
 License:	MIT and Redistributable, no modification permitted
 Summary:	NVIDIA OpenGL X11 display driver files
@@ -691,6 +691,10 @@ fi ||:
 %endif
 
 %changelog
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 595.112.13-1
+- Updated to version 595.112.13
+- Fixes CVE-2026-65152
+
 * Tue Nov 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 595.112.07-2
 - Bump to release 2 to sync with kmod-nvidia
 

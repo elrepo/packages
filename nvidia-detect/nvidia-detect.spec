@@ -1,5 +1,5 @@
 Name:    nvidia-detect
-Version: 595.112.07
+Version: 595.112.13
 Release: 1%{?dist}
 Group:   Applications/System
 License: GPLv2
@@ -36,6 +36,9 @@ A utility to detect NVIDIA graphics cards.
 %{_bindir}/nvidia-detect
 
 %changelog
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 595.112.13-1
+- Add support for detection of devices added to 595.112.13 driver release
+
 * Fri Oct 23 2026 Tuan Hoang <tqhoang@elrepo.org> - 595.112.07-1
 - Add support for detection of devices added to 595.112.07 driver release
 
