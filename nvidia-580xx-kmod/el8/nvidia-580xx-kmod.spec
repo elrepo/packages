@@ -9,7 +9,7 @@
 %{!?dist: %define dist .el8}
 
 Name:		kmod-%{kmod_name}
-Version:	580.196.07
+Version:	580.196.11
 Release:	1.1%{?dist}
 Summary:	NVIDIA OpenGL kernel driver module
 Group:		System Environment/Kernel
@@ -267,6 +267,14 @@ exit 0
 /lib/firmware/nvidia/%{version}/*.bin
 
 %changelog
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.11-1.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.144.1.el8_10
+
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.11-1
+- Updated to version 580.196.11
+- Fixes CVE-2026-65152
+- Built against RHEL 8.10 GA kernel-4.18.0-553.el8_10
+
 * Wed Oct 28 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.07-1.1
 - Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.144.1.el8_10
 

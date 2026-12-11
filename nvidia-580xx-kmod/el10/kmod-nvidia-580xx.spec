@@ -9,8 +9,8 @@
 %{!?dist: %define dist .el10}
 
 Name:		kmod-%{kmod_name}
-Version:	580.196.07
-Release:	2%{?dist}
+Version:	580.196.11
+Release:	1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	MIT and Redistributable, no modification permitted
@@ -240,6 +240,11 @@ exit 0
 /lib/firmware/nvidia/%{version}/*.bin
 
 %changelog
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.11-1
+- Updated to version 580.196.11
+- Fixes CVE-2026-65152
+- Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
+
 * Tue Nov 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.07-2
 - Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
 

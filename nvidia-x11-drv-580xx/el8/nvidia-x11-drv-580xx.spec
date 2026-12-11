@@ -5,7 +5,7 @@
 
 # Define the Max Xorg version (ABI) that this driver release supports
 # See README.txt, Chapter 2. Minimum Software Requirements or
-# https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/minimumrequirements.html
+# https://download.nvidia.com/XFree86/Linux-x86_64/580.196.11/README/minimumrequirements.html
 
 %define		max_xorg_ver	1.20.99
 %define		debug_package	%{nil}
@@ -42,7 +42,7 @@
 %define		kmod_legacy			-580xx
 
 Name:		nvidia-x11-drv%{kmod_legacy}
-Version:	580.196.07
+Version:	580.196.11
 Release:	1%{?dist}
 Group:		User Interface/X Hardware Support
 License:	MIT and Redistributable, no modification permitted
@@ -662,6 +662,10 @@ fi ||:
 %endif
 
 %changelog
+* Thu Dec 10 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.11-1
+- Updated to version 580.196.11
+- Fixes CVE-2026-65152
+
 * Wed Oct 28 2026 Tuan Hoang <tqhoang@elrepo.org> - 580.196.07-1
 - Updated to version 580.196.07
 
