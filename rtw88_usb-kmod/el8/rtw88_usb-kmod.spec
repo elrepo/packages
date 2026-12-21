@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	3.1%{?dist}
+Release:	4.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -75,8 +75,13 @@ of the same variant of the Linux kernel and not on any one specific build.
 %prep
 %setup -q -n %{kmod_name}-%{version}
 
+# List of rtw88 modules
+# Keep in sync with make command args below
+%define rtw88_modules "rtw88_usb rtw88_8723d rtw88_8723du rtw88_8821c rtw88_8821cu rtw88_8822bu rtw88_8822cu"
+
 cat /dev/null > kmod-%{kmod_name}.conf
-for modules in rtw88_usb rtw88_8723d rtw88_8723du rtw88_8821c rtw88_8821cu rtw88_8822bu rtw88_8822cu ; do
+for modules in `echo -n %{rtw88_modules}`
+do
 	echo "override $modules * weak-updates/%{kmod_name}" >> kmod-%{kmod_name}.conf
 done
 
@@ -111,11 +116,12 @@ sort -u greylist | uniq > greylist.txt
 
 %install
 %{__install} -d %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} *usb.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} *{8723d,8723du}.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} *{8821c,8821cu}.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} *8822bu.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
-%{__install} *8822cu.ko %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/
+for modules in `echo -n %{rtw88_modules}`
+do
+	find . -name ${modules}.ko -exec \
+	%{__install} -t %{buildroot}/lib/modules/%{kmod_kernel_version}.%{_arch}/extra/%{kmod_name}/ \
+	{} +
+done
 %{__install} -d %{buildroot}%{_sysconfdir}/depmod.d/
 %{__install} -m 0644 kmod-%{kmod_name}.conf %{buildroot}%{_sysconfdir}/depmod.d/
 %{__install} -d %{buildroot}%{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
@@ -213,12 +219,21 @@ exit 0
 %doc /usr/share/doc/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-4.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
+
+* Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-4
+- Update source from RHEL 8.10 errata kernel-4.18.0-553.199.1.el8_10
+  - wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-139688}
+- Built against RHEL 8.10 GA kernel 4.18.0-553.el8_10
+
 * Tue Dec 01 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3.1
 - Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
 
 * Thu Aug 21 2025 Tuan Hoang <tqhoang@elrepo.org> - 0.0-3
 - Update source from RHEL 8.10 errata kernel-4.18.0-553.69.1.el8_10
-- Fixes CVE-2025-38159
+  - wifi: rtw88: fix the 'para' buffer size to avoid reading out of bounds (CKI Backport Bot) [RHEL-103141] {CVE-2025-38159}
+- Built against RHEL 8.10 GA kernel 4.18.0-553.el8_10
 
 * Sat Jul 19 2025 Tuan Hoang <tqhoang@elrepo.org> - 0.0-2
 - Add upstream patches for additional rtw88_8821cu devices

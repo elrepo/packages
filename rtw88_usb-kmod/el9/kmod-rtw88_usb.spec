@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	15%{?dist}
+Release:	16%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -222,10 +222,15 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-16
+- Source code updated from RHEL 9.9 errata kernel-5.14.0-741.36.1.el9_9
+  - wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139688}
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Sun Nov 29 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-15
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.28.1.el9_9
-- wifi: rtw88: fix OOB read from firmware RX descriptor exceeding DMA buffer (Filip Balluch) [RHEL-284238] {CVE-2026-74410}
-- wifi: rtw88: fix wrong pci_get_drvdata type in AER handlers (Filip Balluch) [RHEL-284238] {CVE-2026-74412}
+  - wifi: rtw88: fix OOB read from firmware RX descriptor exceeding DMA buffer (Filip Balluch) [RHEL-284238] {CVE-2026-74410}
+  - wifi: rtw88: fix wrong pci_get_drvdata type in AER handlers (Filip Balluch) [RHEL-284238] {CVE-2026-74412}
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-14
