@@ -2,13 +2,13 @@
 %define kmod_name	media
 
 # If kmod_kernel_version isn't defined on the rpmbuild line, define it here.
-%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.20.1.el9_9}
+%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.37.1.el9_9}
 
 %{!?dist: %define dist .el9}
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	9%{?dist}
+Release:	10.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -265,6 +265,14 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-10.1
+- Rebuilt against RHEL 9.9 errata kernel-5.14.0-741.37.1.el9_9
+
+* Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-10
+- Source code from RHEL 9.9 errata kernel-5.14.0-741.35.1.el9_9
+  - media: cec: disable delayed work before freeing an interrupted transmit (Kate Hsuan) [RHEL-293931] {CVE-2026-89899}
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Thu Nov 12 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-9
 - Source code from RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 - Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
