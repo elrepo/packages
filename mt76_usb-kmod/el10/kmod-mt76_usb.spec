@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	7.1%{?dist}
+Release:	8.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -210,6 +210,15 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Mon Dec 21 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-8.1
+- Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
+
+* Mon Dec 21 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-8
+- Source code updated from RHEL 10.3 errata kernel-6.12.0-264.27.1.el10_3
+  - wifi: mt76: take rcu_read_lock in the USB/SDIO tx completion path (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-138885}
+  - wifi: mt76: mt76x02: validate TX-status rate index before mac80211 handoff (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-142844}
+- Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
+
 * Sun Dec 06 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-7.1
 - Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
 
@@ -222,8 +231,6 @@ exit 0
   - wifi: mt76: mt7925: cancel mlo_pm_work on stop (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-80936}
   - wifi: mt76: mt7925: cancel pending mlo_pm_work (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-89523}
   - wifi: mt76: fix handling channel context with different bands in mt76_switch_vif_chanctx() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90381}
-  - wifi: mt76: use kfree_rcu for offchannel link in mt76_put_vif_phy_link (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74325}
-  - wifi: mt76: add wcid publish check in mt76_sta_add (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-63832}
 - Enable additional devices MT7603E, MT7615E, MT7663U
 - Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
 
