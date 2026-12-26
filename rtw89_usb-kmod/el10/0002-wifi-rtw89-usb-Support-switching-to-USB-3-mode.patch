@@ -227,5 +227,5 @@ index c6d55e669776..198378018062 100644
  		rtwdev->hci.dle_type = RTW89_HCI_DLE_TYPE_USB3;
  	else
 -- 
-2.52.0
+2.52.1
 

@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	1.1%{?dist}
+Release:	2.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -21,11 +21,13 @@ Source5:	GPL-v2.0.txt
 # Source code patches
 #
 # rtw89 upstream patches
-# - Patches from linux-7.2.y (2026-09-07)
+# - Patches from linux-master (2026-12-17)
 #
 Patch0: 	0001-wifi-rtw89-8832cu-Add-ID-2c7c-8206-for-RTL8832CU.patch
 Patch1: 	0002-wifi-rtw89-usb-Support-switching-to-USB-3-mode.patch
 Patch2: 	0003-wifi-rtw89-8851bu-add-Mercusys-MA60XNB-2c4e-0128.patch
+Patch3: 	0004-wifi-rtw89-8852au-Add-support-for-Mercusys-MA72XH.patch
+Patch4: 	0005-wifi-rtw89-usb-shorten-the-RX-aggregation-hold-on-RT.patch
 
 # Fix for the SB-signing issue caused by a bug in /usr/lib/rpm/brp-strip
 # https://bugzilla.redhat.com/show_bug.cgi?id=1967291
@@ -96,6 +98,8 @@ done
 %patch -P0 -p6
 %patch -P1 -p6
 %patch -P2 -p6
+%patch -P3 -p6
+%patch -P4 -p6
 
 %build
 %{__make} -C %{kernel_source} %{?_smp_mflags} V=1 modules M=$PWD \
@@ -223,13 +227,20 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Fri Dec 25 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-2.1
+- Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
+
+* Fri Dec 25 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-2
+- Rebase upstream patches from linux master (2026-12-17)
+- Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
+
 * Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-1.1
 - Rebuilt against RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
 
 * Mon Nov 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-1
 - Initial build for RHEL 10.3
 - Source code from RHEL 10.3 errata kernel-6.12.0-264.17.1.el10_3
-- wifi: rtw89: add bounds check on firmware mac_id in link lookup (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74409}
-- wifi: rtw89: Correct data type for scan index to avoid infinite loop (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74411}
-- wifi: rtw89: fix wrong pci_get_drvdata type in AER handlers (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74413}
+  - wifi: rtw89: add bounds check on firmware mac_id in link lookup (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74409}
+  - wifi: rtw89: Correct data type for scan index to avoid infinite loop (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74411}
+  - wifi: rtw89: fix wrong pci_get_drvdata type in AER handlers (Jose Ignacio Tornos Martinez) [RHEL-291553] {CVE-2026-74413}
 - Built against RHEL 10.3 GA kernel-6.12.0-264.14.1.el10_3
