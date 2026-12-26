@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	16%{?dist}
+Release:	17%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -19,7 +19,7 @@ Source0:	%{kmod_name}-%{version}.tar.gz
 Source5:	GPL-v2.0.txt
 
 # Source code patches
-#Patch0:
+Patch0: 	0000-wifi-rtw88-add-WQ_PERCPU-to-alloc_workqueue-users.patch
 
 # Fix for the SB-signing issue caused by a bug in /usr/lib/rpm/brp-strip
 # https://bugzilla.redhat.com/show_bug.cgi?id=1967291
@@ -80,7 +80,7 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 # List of rtw88 modules
 # Keep in sync with make command args below
-%define rtw88_modules "rtw88_8723du rtw88_88xxa rtw88_8812a rtw88_8812au rtw88_8814a rtw88_8814au rtw88_8821a rtw88_8821au rtw88_8821cu rtw88_8822cu"
+%define rtw88_modules "rtw88_usb rtw88_8723du rtw88_88xxa rtw88_8812a rtw88_8812au rtw88_8814a rtw88_8814au rtw88_8821a rtw88_8821au rtw88_8821cu rtw88_8822cu"
 
 cat /dev/null > kmod-%{kmod_name}.conf
 for modules in `echo -n %{rtw88_modules}`
@@ -89,7 +89,7 @@ do
 done
 
 # Apply patch(es)
-#patch0 -p1
+%patch0 -p6 -R
 
 %build
 %{__make} -C %{kernel_source} %{?_smp_mflags} V=1 modules M=$PWD \
@@ -222,6 +222,11 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Fri Dec 25 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-17
+- Add patch to revert invalid alloc_workqueue flag for all rtw88 usb devices
+  [https://elrepo.org/bugs/view.php?id=1627]
+- Add rtw88_usb to list of modules
+
 * Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-16
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.36.1.el9_9
   - wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139688}
