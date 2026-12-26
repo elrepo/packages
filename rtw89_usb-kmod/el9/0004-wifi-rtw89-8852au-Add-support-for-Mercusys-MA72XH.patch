@@ -1,0 +1,32 @@
+From ca84bddd1fe19c1701e1faf78476d2d1b7ac6b4f Mon Sep 17 00:00:00 2001
+From: Abhishek Tamboli <abhishektamboli9@gmail.com>
+Date: Fri, 10 Jul 2026 08:30:55 +0530
+Subject: [PATCH] wifi: rtw89: 8852au: Add support for Mercusys MA72XH
+
+Add the ID 2c4e:0124 to the rtw_8852au_id_table to support the Mercusys
+MA72XH usb adapter as discussion in
+https://bugzilla.kernel.org/show_bug.cgi?id=221738
+
+Signed-off-by: Abhishek Tamboli <abhishektamboli9@gmail.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260710030055.57438-1-abhishektamboli9@gmail.com
+---
+ drivers/net/wireless/realtek/rtw89/rtw8852au.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852au.c b/drivers/net/wireless/realtek/rtw89/rtw8852au.c
+index 1a2e5dfbaab3..ea465d7f8329 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8852au.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8852au.c
+@@ -65,6 +65,8 @@ static const struct usb_device_id rtw_8852au_id_table[] = {
+ 	  .driver_info = (kernel_ulong_t)&rtw89_8852au_info },
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x2357, 0x0141, 0xff, 0xff, 0xff),
+ 	  .driver_info = (kernel_ulong_t)&rtw89_8852au_info },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x2c4e, 0x0124, 0xff, 0xff, 0xff),
++	  .driver_info = (kernel_ulong_t)&rtw89_8852au_info },
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x3625, 0x010d, 0xff, 0xff, 0xff),
+ 	  .driver_info = (kernel_ulong_t)&rtw89_8852au_info },
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x3625, 0x010f, 0xff, 0xff, 0xff),
+-- 
+2.52.1
+
