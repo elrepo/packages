@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	17%{?dist}
+Release:	18%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -80,7 +80,7 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 # List of rtw88 modules
 # Keep in sync with make command args below
-%define rtw88_modules "rtw88_usb rtw88_8723du rtw88_88xxa rtw88_8812a rtw88_8812au rtw88_8814a rtw88_8814au rtw88_8821a rtw88_8821au rtw88_8821cu rtw88_8822cu"
+%define rtw88_modules "rtw88_usb rtw88_8723du rtw88_88xxa rtw88_8812a rtw88_8812au rtw88_8814a rtw88_8814ae rtw88_8814au rtw88_8821a rtw88_8821au rtw88_8821cu rtw88_8822cu"
 
 cat /dev/null > kmod-%{kmod_name}.conf
 for modules in `echo -n %{rtw88_modules}`
@@ -100,6 +100,7 @@ done
 	CONFIG_RTW88_8812A=m \
 	CONFIG_RTW88_8812AU=m \
 	CONFIG_RTW88_8814A=m \
+	CONFIG_RTW88_8814AE=m \
 	CONFIG_RTW88_8814AU=m \
 	CONFIG_RTW88_8821A=m \
 	CONFIG_RTW88_8821AU=m \
@@ -222,10 +223,15 @@ exit 0
 %doc %{_defaultdocdir}/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Wed Dec 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-18
+- Add support for RTW88_8814AE
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
+
 * Fri Dec 25 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-17
 - Add patch to revert invalid alloc_workqueue flag for all rtw88 usb devices
   [https://elrepo.org/bugs/view.php?id=1627]
 - Add rtw88_usb to list of modules
+- Built against RHEL 9.9 GA kernel-5.14.0-741.20.1.el9_9
 
 * Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-16
 - Source code updated from RHEL 9.9 errata kernel-5.14.0-741.36.1.el9_9

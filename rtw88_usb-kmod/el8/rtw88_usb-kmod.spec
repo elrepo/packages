@@ -8,7 +8,7 @@
 
 Name:		kmod-%{kmod_name}
 Version:	0.0
-Release:	4.1%{?dist}
+Release:	5.1%{?dist}
 Summary:	%{kmod_name} kernel module(s)
 Group:		System Environment/Kernel
 License:	GPLv2
@@ -77,7 +77,7 @@ of the same variant of the Linux kernel and not on any one specific build.
 
 # List of rtw88 modules
 # Keep in sync with make command args below
-%define rtw88_modules "rtw88_usb rtw88_8723d rtw88_8723du rtw88_8821c rtw88_8821cu rtw88_8822bu rtw88_8822cu"
+%define rtw88_modules "rtw88_usb rtw88_8723d rtw88_8723de rtw88_8723du rtw88_8821c rtw88_8821ce rtw88_8821cu rtw88_8822bu rtw88_8822cu"
 
 cat /dev/null > kmod-%{kmod_name}.conf
 for modules in `echo -n %{rtw88_modules}`
@@ -97,8 +97,10 @@ done
 %{__make} -C %{kernel_source} %{?_smp_mflags} modules M=$PWD \
 	CONFIG_RTW88_USB=m \
 	CONFIG_RTW88_8723D=m \
+	CONFIG_RTW88_8723DE=m \
 	CONFIG_RTW88_8723DU=m \
 	CONFIG_RTW88_8821C=m \
+	CONFIG_RTW88_8821CE=m \
 	CONFIG_RTW88_8821CU=m \
 	CONFIG_RTW88_8822B=m \
 	CONFIG_RTW88_8822BU=m \
@@ -219,6 +221,13 @@ exit 0
 %doc /usr/share/doc/kmod-%{kmod_name}-%{version}/
 
 %changelog
+* Wed Dec 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-5.1
+- Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
+
+* Wed Dec 30 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-5
+- Add support for RTW88_8723DE and RTW88_8821CE
+- Built against RHEL 8.10 GA kernel 4.18.0-553.el8_10
+
 * Fri Dec 18 2026 Tuan Hoang <tqhoang@elrepo.org> - 0.0-4.1
 - Rebuilt against RHEL 8.10 errata kernel 4.18.0-553.191.1.el8_10
 
